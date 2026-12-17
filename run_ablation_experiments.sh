@@ -56,7 +56,7 @@ ablation_direct_architecture() {
 
   for hsc in 32 64 128 256; do
     log_info "[A1] Direct hidden_scalar_channels=${hsc}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models ${base_models} \
       --target-total-steps ${steps} \
       --lr 1e-3 \
@@ -67,7 +67,7 @@ ablation_direct_architecture() {
 
   for nl in 2 3 4 6; do
     log_info "[A2] Direct num_layers=${nl}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models ${base_models} \
       --target-total-steps ${steps} \
       --lr 1e-3 \
@@ -78,7 +78,7 @@ ablation_direct_architecture() {
 
   for fw in 10.0 25.0 50.0 100.0; do
     log_info "[A3] Direct force_weight=${fw}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models ${base_models} \
       --target-total-steps ${steps} \
       --lr 1e-3 \
@@ -98,7 +98,7 @@ ablation_ensemble_size() {
 
   for model in dp nep mtp soap painn schnet mace; do
     log_info "[B1] Single model: ${model}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models "${model}" \
       --target-total-steps ${steps} \
       --save-path "${WORK_DIR}/checkpoints/ablation/direct_1model_${model}.pth" \
@@ -113,7 +113,7 @@ ablation_ensemble_size() {
   for combo in "${combos[@]}"; do
     tag=$(echo "${combo}" | tr ' ' '_')
     log_info "[B2] 3-model ensemble: ${combo}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models ${combo} \
       --target-total-steps ${steps} \
       --save-path "${WORK_DIR}/checkpoints/ablation/direct_3model_${tag}.pth" \
@@ -121,14 +121,14 @@ ablation_ensemble_size() {
   done
 
   log_info "[B3] 5-model ensemble"
-  python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+  python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
     --base-models dp nep mtp soap mace \
     --target-total-steps ${steps} \
     --save-path "${WORK_DIR}/checkpoints/ablation/direct_5model.pth" \
     2>&1 | tee "${WORK_DIR}/logs/ablation_direct_5model.log"
 
   log_info "[B4] 7-model ensemble (full)"
-  python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+  python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
     --base-models dp nep mtp soap painn schnet mace \
     --target-total-steps ${steps} \
     --save-path "${WORK_DIR}/checkpoints/ablation/direct_7model.pth" \
@@ -145,7 +145,7 @@ ablation_lr_batch() {
 
   for lr in 5e-4 1e-3 2e-3 5e-3; do
     log_info "[C1] LR=${lr}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models ${base_models} \
       --target-total-steps ${steps} \
       --lr ${lr} \
@@ -156,7 +156,7 @@ ablation_lr_batch() {
 
   for bs in 4 8 16 32; do
     log_info "[C2] batch_size=${bs}"
-    python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-models ${base_models} \
       --target-total-steps ${steps} \
       --lr 1e-3 \
@@ -175,7 +175,7 @@ ablation_direct_vs_conserv() {
   local steps=5000
 
   log_info "[D1] Direct ensemble"
-  python "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+  python "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
     --base-models ${base_models} \
     --target-total-steps ${steps} \
     --batch-size ${AB_BS} \
@@ -212,7 +212,7 @@ ablation_lsm_direct() {
   for hd in 256 512 768; do
     log_info "[E1] LSM-Direct hidden_dim=${hd} (${nproc} GPU(s), batch=${lsm_bs})"
     CUDA_VISIBLE_DEVICES="${lsm_gpus}" torchrun --standalone --nproc_per_node=${nproc} \
-      "${PROJECT_ROOT}/train_lsm_direct.py" \
+      "${PROJECT_ROOT}/train/train_lsm_direct.py" \
       --target-total-steps ${steps} \
       --batch-size ${lsm_bs} \
       --hidden-dim ${hd} \
@@ -223,7 +223,7 @@ ablation_lsm_direct() {
   for nl in 6 8 10 12; do
     log_info "[E2] LSM-Direct num_layers=${nl} (${nproc} GPU(s), batch=${lsm_bs})"
     CUDA_VISIBLE_DEVICES="${lsm_gpus}" torchrun --standalone --nproc_per_node=${nproc} \
-      "${PROJECT_ROOT}/train_lsm_direct.py" \
+      "${PROJECT_ROOT}/train/train_lsm_direct.py" \
       --target-total-steps ${steps} \
       --batch-size ${lsm_bs} \
       --num-layers ${nl} \

@@ -83,7 +83,7 @@ launch_task() {
   (
     cd "${WORK_DIR}"
     export CUDA_VISIBLE_DEVICES="${gpu_ids}"
-    exec torchrun --standalone --nproc_per_node="${NPROC_PER_TASK}" --master-port="${master_port}" "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+    exec torchrun --standalone --nproc_per_node="${NPROC_PER_TASK}" --master-port="${master_port}" "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
       --base-model-dir "${BASE_MODEL_DIR}" \
       --base-models "${base_models[@]}" \
       --data-file "${TRAIN_FILE}" \

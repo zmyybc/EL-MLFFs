@@ -41,7 +41,7 @@ echo "differentiate_force_features=1"
 python -m torch.distributed.run \
   --nproc_per_node="${NPROC_PER_NODE}" \
   --master_port="${MASTER_PORT}" \
-  "${PROJECT_ROOT}/train_conservative_meta_with_bases.py" \
+  "${PROJECT_ROOT}/train/train_conservative_meta_with_bases.py" \
     --base-models "${BASE_MODELS_4[@]}" \
     --base-model-dir "${BASE_OUTPUT_DIR}" \
     --base-checkpoint-template "{model}_torch.pth" \

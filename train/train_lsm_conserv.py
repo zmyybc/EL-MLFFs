@@ -11,7 +11,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import global_add_pool, global_mean_pool
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULE_DIR = os.path.join(ROOT_DIR, "el-mlffs")
 if MODULE_DIR not in sys.path:
     sys.path.insert(0, MODULE_DIR)

@@ -9,7 +9,7 @@ import torch
 import torch.nn as nn
 from torch_geometric.loader import DataLoader
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parents[1]
 MODULE_DIR = ROOT_DIR / "el-mlffs"
 
 import sys

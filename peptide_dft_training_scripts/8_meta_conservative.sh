@@ -21,7 +21,7 @@ echo "Launch peptide DFT conservative meta: nproc=${NPROC_PER_NODE} gpus=${CUDA_
 python -m torch.distributed.run \
   --standalone \
   --nproc_per_node="${NPROC_PER_NODE}" \
-  "${PROJECT_ROOT}/train_conservative_meta_with_bases.py" \
+  "${PROJECT_ROOT}/train/train_conservative_meta_with_bases.py" \
     --base-models "${BASE_MODELS[@]}" \
     --base-model-dir "${BASE_OUTPUT_DIR}" \
     --base-checkpoint-template "{model}_torch.pth" \

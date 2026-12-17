@@ -33,7 +33,7 @@ echo "weight_decay=${META_WEIGHT_DECAY}"
 python -m torch.distributed.run \
   --standalone \
   --nproc_per_node="${NPROC_PER_NODE}" \
-  "${PROJECT_ROOT}/train_conservative_meta_with_bases.py" \
+  "${PROJECT_ROOT}/train/train_conservative_meta_with_bases.py" \
     --base-models "${BASE_MODELS_4[@]}" \
     --base-model-dir "${BASE_OUTPUT_DIR}" \
     --base-checkpoint-template "{model}_torch.pth" \

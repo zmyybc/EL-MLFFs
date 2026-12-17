@@ -102,19 +102,19 @@ phase1_baselines() {
   BASELINE_GPU="${GPU_ARRAY[0]}"
 
   log_info "[1/3] Running AVG baseline..."
-  python "${PROJECT_ROOT}/eval_avg_baseline.py" \
+  python "${PROJECT_ROOT}/eval/eval_avg_baseline.py" \
     --batch-size 8 \
     --device "cuda:${BASELINE_GPU}" \
     2>&1 | tee "${WORK_DIR}/logs/avg_baseline.log"
 
   log_info "[2/3] Running LWA baseline..."
-  python "${PROJECT_ROOT}/eval_lwa_baseline.py" \
+  python "${PROJECT_ROOT}/eval/eval_lwa_baseline.py" \
     --batch-size 8 \
     --device "cuda:${BASELINE_GPU}" \
     2>&1 | tee "${WORK_DIR}/logs/lwa_baseline.log"
 
   log_info "[3/3] Running LNC baseline..."
-  python "${PROJECT_ROOT}/eval_lnc_baseline.py" \
+  python "${PROJECT_ROOT}/eval/eval_lnc_baseline.py" \
     --batch-size 8 \
     --lnc-epochs 100 \
     --device "cuda:${BASELINE_GPU}" \
@@ -148,7 +148,7 @@ phase2_lsm() {
 
     (
       run_with_gpus "${LSM1_GPUS}" torchrun --standalone --nproc_per_node=4 \
-        "${PROJECT_ROOT}/train_lsm_direct.py" \
+        "${PROJECT_ROOT}/train/train_lsm_direct.py" \
         --batch-size "${LSM_DIRECT_BS}" \
         --target-total-steps 50000 \
         2>&1 | tee "${WORK_DIR}/logs/lsm_direct.log"
@@ -157,7 +157,7 @@ phase2_lsm() {
 
     (
       run_with_gpus "${LSM2_GPUS}" torchrun --standalone --nproc_per_node=4 \
-        "${PROJECT_ROOT}/train_lsm_conserv.py" \
+        "${PROJECT_ROOT}/train/train_lsm_conserv.py" \
         --batch-size "${LSM_CONSERV_BS}" \
         --target-total-steps 50000 \
         2>&1 | tee "${WORK_DIR}/logs/lsm_conserv.log"
@@ -172,14 +172,14 @@ phase2_lsm() {
 
     log_info "[1/2] Training LSM-Direct (4 GPUs, ~2-4 hours)..."
     run_with_gpus "${LSM_GPUS}" torchrun --standalone --nproc_per_node=4 \
-      "${PROJECT_ROOT}/train_lsm_direct.py" \
+      "${PROJECT_ROOT}/train/train_lsm_direct.py" \
       --batch-size "${LSM_DIRECT_BS}" \
       --target-total-steps 50000 \
       2>&1 | tee "${WORK_DIR}/logs/lsm_direct.log"
 
     log_info "[2/2] Training LSM-Conserv (4 GPUs, ~3-5 hours)..."
     run_with_gpus "${LSM_GPUS}" torchrun --standalone --nproc_per_node=4 \
-      "${PROJECT_ROOT}/train_lsm_conserv.py" \
+      "${PROJECT_ROOT}/train/train_lsm_conserv.py" \
       --batch-size "${LSM_CONSERV_BS}" \
       --target-total-steps 50000 \
       2>&1 | tee "${WORK_DIR}/logs/lsm_conserv.log"
@@ -189,14 +189,14 @@ phase2_lsm() {
 
     log_info "[1/2] Training LSM-Direct (2 GPUs, batch=${LSM_DIRECT_BS})..."
     run_with_gpus "${LSM_GPUS}" torchrun --standalone --nproc_per_node=2 \
-      "${PROJECT_ROOT}/train_lsm_direct.py" \
+      "${PROJECT_ROOT}/train/train_lsm_direct.py" \
       --batch-size "${LSM_DIRECT_BS}" \
       --target-total-steps 50000 \
       2>&1 | tee "${WORK_DIR}/logs/lsm_direct.log"
 
     log_info "[2/2] Training LSM-Conserv (2 GPUs, batch=${LSM_CONSERV_BS})..."
     run_with_gpus "${LSM_GPUS}" torchrun --standalone --nproc_per_node=2 \
-      "${PROJECT_ROOT}/train_lsm_conserv.py" \
+      "${PROJECT_ROOT}/train/train_lsm_conserv.py" \
       --batch-size "${LSM_CONSERV_BS}" \
       --target-total-steps 50000 \
       2>&1 | tee "${WORK_DIR}/logs/lsm_conserv.log"
@@ -210,14 +210,14 @@ phase2_lsm() {
 
     log_info "[1/2] Training LSM-Direct (${NPROC} GPU(s))..."
     run_with_gpus "${LSM_GPUS}" torchrun --standalone --nproc_per_node="${NPROC}" \
-      "${PROJECT_ROOT}/train_lsm_direct.py" \
+      "${PROJECT_ROOT}/train/train_lsm_direct.py" \
       --batch-size "${LSM_DIRECT_BS}" \
       --target-total-steps 50000 \
       2>&1 | tee "${WORK_DIR}/logs/lsm_direct.log"
 
     log_info "[2/2] Training LSM-Conserv (${NPROC} GPU(s))..."
     run_with_gpus "${LSM_GPUS}" torchrun --standalone --nproc_per_node="${NPROC}" \
-      "${PROJECT_ROOT}/train_lsm_conserv.py" \
+      "${PROJECT_ROOT}/train/train_lsm_conserv.py" \
       --batch-size "${LSM_CONSERV_BS}" \
       --target-total-steps 50000 \
       2>&1 | tee "${WORK_DIR}/logs/lsm_conserv.log"
@@ -275,7 +275,7 @@ phase4_collect() {
   log_info "=== Phase 4: Collect Results ==="
 
   log_info "[1/3] Collecting direct combo metrics..."
-  python "${PROJECT_ROOT}/eval_direct_combo_metrics.py" \
+  python "${PROJECT_ROOT}/eval/eval_direct_combo_metrics.py" \
     --checkpoint-dir "${WORK_DIR}/checkpoints/meta_models/direct_combo" \
     --output-dir "${REPORTS_DIR}/direct_combo_metrics"
 

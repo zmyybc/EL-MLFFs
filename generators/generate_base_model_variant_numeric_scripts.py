@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "base_model_variant_numeric_scripts"
 MANIFEST_NAME = "manifest.csv"
 README_NAME = "README.md"
@@ -279,7 +279,7 @@ echo "  ckpt=${{CKPT_PATH}}"
 export CUDA_VISIBLE_DEVICES="${{GPU_ID}}"
 export PYTORCH_CUDA_ALLOC_CONF="${{PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}}"
 
-python "${{PROJECT_ROOT}}/train_one_base_model.py" \\
+python "${{PROJECT_ROOT}}/train/train_one_base_model.py" \\
   --model-name "${{MODEL_NAME}}" \\
   --data-file "${{TRAIN_FILE}}" \\
   --val-data-file "${{VAL_FILE}}" \\

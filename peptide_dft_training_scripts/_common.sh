@@ -110,7 +110,7 @@ run_base_model() {
 
   echo "Launch peptide DFT base model: model=${model_name} gpu=${gpu_id} data=${DATA_FILE} energy_field=${ENERGY_FIELD}"
   CUDA_VISIBLE_DEVICES="${gpu_id}" PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}" \
-    python "${PROJECT_ROOT}/train_one_base_model.py" \
+    python "${PROJECT_ROOT}/train/train_one_base_model.py" \
       --model-name "${model_name}" \
       --dataset-backend "${DATASET_BACKEND}" \
       --data-file "${DATA_FILE}" \

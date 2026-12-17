@@ -6,14 +6,14 @@ from pathlib import Path
 
 
 BASE_MODELS = ("dp", "nep", "mtp", "soap", "painn", "schnet", "mace")
-BATCH_SCRIPT_OUTPUT_DIR = "conservative_combo_batch_submit_scripts_15"
+BATCH_SCRIPT_OUTPUT_DIR = "direct_combo_batch_submit_scripts_30"
 BATCH_MANIFEST_FILENAME = "batch_manifest.csv"
 TASK_MANIFEST_FILENAME = "task_manifest.csv"
 REQUIREMENTS_FILENAME = "requirements-conservative-meta.txt"
 HORM_SETUP_PATH = ""
 HORM_SETUP_DIR = ""
 HORM_ENV_NAME = "horm"
-NUM_BATCH_SCRIPTS = 15
+NUM_BATCH_SCRIPTS = 30
 
 
 def iter_model_combinations() -> list[tuple[str, ...]]:
@@ -33,18 +33,10 @@ def build_task_rows() -> list[dict[str, str | int]]:
                 "num_models": len(combo),
                 "base_models": " ".join(combo),
                 "combo_tag": combo_tag,
-                "default_save_path": f"el-mlffs/checkpoints/meta_models/conservative_combo/{index}_{combo_tag}.pth",
+                "default_save_path": f"el-mlffs/checkpoints/meta_models/direct_combo/{index}_{combo_tag}.pth",
             }
         )
     return rows
-
-
-def default_batch_size(num_models: int) -> int:
-    if num_models <= 2:
-        return 12
-    if num_models <= 4:
-        return 8
-    return 6
 
 
 def split_into_batches(task_rows: list[dict[str, str | int]], num_batches: int) -> list[list[dict[str, str | int]]]:
@@ -87,9 +79,8 @@ AUTO_BATCH_STEP="${{AUTO_BATCH_STEP:-1}}"
 AUTO_BATCH_MAX="${{AUTO_BATCH_MAX:-64}}"
 MEMORY_TARGET_RATIO="${{MEMORY_TARGET_RATIO:-0.80}}"
 TARGET_TOTAL_STEPS="${{TARGET_TOTAL_STEPS:-20000}}"
-LR="${{LR:-5e-4}}"
+LR="${{LR:-1e-3}}"
 MIN_LR="${{MIN_LR:-1e-6}}"
-ENERGY_WEIGHT="${{ENERGY_WEIGHT:-1.0}}"
 FORCE_WEIGHT="${{FORCE_WEIGHT:-50.0}}"
 NUM_WORKERS="${{NUM_WORKERS:-4}}"
 GRAD_CLIP_NORM="${{GRAD_CLIP_NORM:-10.0}}"
@@ -133,8 +124,8 @@ set -u
   fi
 ) 9>"${{ENV_SETUP_LOCK}}"
 
-mkdir -p "${{WORK_DIR}}/checkpoints/meta_models/conservative_combo"
-mkdir -p "${{WORK_DIR}}/logs/conservative_combo_batch"
+mkdir -p "${{WORK_DIR}}/checkpoints/meta_models/direct_combo"
+mkdir -p "${{WORK_DIR}}/logs/direct_combo_batch"
 
 TASK_SPECS=()
 {task_specs}
@@ -144,8 +135,8 @@ launch_task() {{
   local gpu_ids="$2"
 
   IFS='|' read -r task_index combo_tag num_models base_models_str <<< "$task_spec"
-  local save_path="checkpoints/meta_models/conservative_combo/${{task_index}}_${{combo_tag}}.pth"
-  local log_path="${{WORK_DIR}}/logs/conservative_combo_batch/${{task_index}}_${{combo_tag}}.log"
+  local save_path="checkpoints/meta_models/direct_combo/${{task_index}}_${{combo_tag}}.pth"
+  local log_path="${{WORK_DIR}}/logs/direct_combo_batch/${{task_index}}_${{combo_tag}}.log"
   local master_port=$((MASTER_PORT_BASE + task_index))
   local -a base_models
   read -r -a base_models <<< "$base_models_str"
@@ -153,7 +144,7 @@ launch_task() {{
   (
     cd "${{WORK_DIR}}"
     export CUDA_VISIBLE_DEVICES="${{gpu_ids}}"
-    exec torchrun --standalone --nproc_per_node="${{NPROC_PER_TASK}}" --master-port="${{master_port}}" "${{PROJECT_ROOT}}/train_conservative_meta_with_bases.py" \\
+    exec torchrun --standalone --nproc_per_node="${{NPROC_PER_TASK}}" --master-port="${{master_port}}" "${{PROJECT_ROOT}}/train/train_direct_meta_with_bases.py" \\
       --base-model-dir "${{BASE_MODEL_DIR}}" \\
       --base-models "${{base_models[@]}}" \\
       --data-file "${{TRAIN_FILE}}" \\
@@ -167,7 +158,6 @@ launch_task() {{
       --target-total-steps "${{TARGET_TOTAL_STEPS}}" \\
       --lr "${{LR}}" \\
       --min-lr "${{MIN_LR}}" \\
-      --energy-weight "${{ENERGY_WEIGHT}}" \\
       --force-weight "${{FORCE_WEIGHT}}" \\
       --grad-clip-norm "${{GRAD_CLIP_NORM}}" \\
       --huber-delta "${{HUBER_DELTA}}" \\
@@ -216,7 +206,7 @@ echo "[Batch ${{BATCH_INDEX}}] All tasks completed."
 
 
 def main() -> None:
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[1]
     script_dir = project_root / BATCH_SCRIPT_OUTPUT_DIR
     script_dir.mkdir(parents=True, exist_ok=True)
 

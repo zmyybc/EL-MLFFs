@@ -5,7 +5,7 @@ import csv
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = ROOT / "oc20_base_model_scripts"
 
 MODEL_SPECS = [
@@ -191,7 +191,7 @@ fi
 
 export CUDA_VISIBLE_DEVICES="${{GPU_IDS}}"
 
-python "${{PROJECT_ROOT}}/train_oc20_base_multigpu.py" \\
+python "${{PROJECT_ROOT}}/train/train_oc20_base_multigpu.py" \\
   --model-name "{model_name}" \\
   --dataset-backend oc20_lmdb \\
   --data-file "${{PROCESSED_ROOT}}/2M" \\

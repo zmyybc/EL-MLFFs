@@ -13,10 +13,11 @@ import torch
 import torch.nn as nn
 from torch_geometric.loader import DataLoader
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parents[1]
 MODULE_DIR = ROOT_DIR / "el-mlffs"
-if str(MODULE_DIR) not in sys.path:
-    sys.path.insert(0, str(MODULE_DIR))
+for _extra in (MODULE_DIR, ROOT_DIR / "train", ROOT_DIR / "eval"):
+    if str(_extra) not in sys.path:
+        sys.path.insert(0, str(_extra))
 
 from torch_base_models import BASE_MODEL_REGISTRY
 from torch_data import ExtXYZDataset

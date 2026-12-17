@@ -40,6 +40,7 @@ def main():
     device = torch.device(args.device)
 
     sys.path.insert(0, str(args.delivery_root / "el-mlffs"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from analyze_conservative_model_contribution import (
         load_model,
         build_loader,

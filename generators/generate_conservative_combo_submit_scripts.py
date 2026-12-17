@@ -104,7 +104,7 @@ mkdir -p "${{WORK_DIR}}/$(dirname "${{SAVE_PATH}}")"
 cd "${{WORK_DIR}}"
 export CUDA_VISIBLE_DEVICES="${{GPU_IDS}}"
 
-exec torchrun --standalone --nproc_per_node="${{NPROC_PER_NODE}}" "${{PROJECT_ROOT}}/train_conservative_meta_with_bases.py" \\
+exec torchrun --standalone --nproc_per_node="${{NPROC_PER_NODE}}" "${{PROJECT_ROOT}}/train/train_conservative_meta_with_bases.py" \\
   --base-model-dir "${{BASE_MODEL_DIR}}" \\
   --base-models "${{BASE_MODELS[@]}}" \\
   --data-file "${{TRAIN_FILE}}" \\
@@ -130,7 +130,7 @@ exec torchrun --standalone --nproc_per_node="${{NPROC_PER_NODE}}" "${{PROJECT_RO
 
 
 def main() -> None:
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[1]
     script_dir = project_root / SCRIPT_OUTPUT_DIR
     script_dir.mkdir(parents=True, exist_ok=True)
 

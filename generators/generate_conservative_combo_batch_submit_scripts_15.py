@@ -6,14 +6,14 @@ from pathlib import Path
 
 
 BASE_MODELS = ("dp", "nep", "mtp", "soap", "painn", "schnet", "mace")
-BATCH_SCRIPT_OUTPUT_DIR = "conservative_combo_batch_submit_scripts_30"
+BATCH_SCRIPT_OUTPUT_DIR = "conservative_combo_batch_submit_scripts_15"
 BATCH_MANIFEST_FILENAME = "batch_manifest.csv"
 TASK_MANIFEST_FILENAME = "task_manifest.csv"
 REQUIREMENTS_FILENAME = "requirements-conservative-meta.txt"
 HORM_SETUP_PATH = ""
 HORM_SETUP_DIR = ""
 HORM_ENV_NAME = "horm"
-NUM_BATCH_SCRIPTS = 30
+NUM_BATCH_SCRIPTS = 15
 
 
 def iter_model_combinations() -> list[tuple[str, ...]]:
@@ -153,7 +153,7 @@ launch_task() {{
   (
     cd "${{WORK_DIR}}"
     export CUDA_VISIBLE_DEVICES="${{gpu_ids}}"
-    exec torchrun --standalone --nproc_per_node="${{NPROC_PER_TASK}}" --master-port="${{master_port}}" "${{PROJECT_ROOT}}/train_conservative_meta_with_bases.py" \\
+    exec torchrun --standalone --nproc_per_node="${{NPROC_PER_TASK}}" --master-port="${{master_port}}" "${{PROJECT_ROOT}}/train/train_conservative_meta_with_bases.py" \\
       --base-model-dir "${{BASE_MODEL_DIR}}" \\
       --base-models "${{base_models[@]}}" \\
       --data-file "${{TRAIN_FILE}}" \\
@@ -216,7 +216,7 @@ echo "[Batch ${{BATCH_INDEX}}] All tasks completed."
 
 
 def main() -> None:
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[1]
     script_dir = project_root / BATCH_SCRIPT_OUTPUT_DIR
     script_dir.mkdir(parents=True, exist_ok=True)
 

@@ -61,6 +61,6 @@ PY_CHECK_TORCH
 require_paths() {
   [[ -f "${TRAIN_FILE}" ]] || { echo "Missing TRAIN_FILE=${TRAIN_FILE}" >&2; exit 1; }
   [[ -f "${VAL_FILE}" ]] || { echo "Missing VAL_FILE=${VAL_FILE}" >&2; exit 1; }
-  [[ -f "${PROJECT_ROOT}/train_one_base_model.py" ]] || { echo "Missing train_one_base_model.py" >&2; exit 1; }
-  [[ -f "${PROJECT_ROOT}/train_conservative_meta_with_bases.py" ]] || { echo "Missing train_conservative_meta_with_bases.py" >&2; exit 1; }
+  [[ -f "${PROJECT_ROOT}/train/train_one_base_model.py" ]] || { echo "Missing train_one_base_model.py" >&2; exit 1; }
+  [[ -f "${PROJECT_ROOT}/train/train_conservative_meta_with_bases.py" ]] || { echo "Missing train_conservative_meta_with_bases.py" >&2; exit 1; }
 }

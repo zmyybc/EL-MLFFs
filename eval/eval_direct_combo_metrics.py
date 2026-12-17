@@ -11,7 +11,7 @@ import torch
 
 
 BASE_MODELS = ["dp", "nep", "mtp", "soap", "painn", "schnet", "mace"]
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CHECKPOINT_DIR = REPO_ROOT / "el-mlffs" / "checkpoints" / "meta_models" / "direct_combo"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "reports" / "direct_combo_metrics"
 

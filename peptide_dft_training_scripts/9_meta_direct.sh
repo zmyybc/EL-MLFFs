@@ -21,7 +21,7 @@ echo "Launch peptide DFT direct meta: nproc=${NPROC_PER_NODE} gpus=${CUDA_VISIBL
 python -m torch.distributed.run \
   --standalone \
   --nproc_per_node="${NPROC_PER_NODE}" \
-  "${PROJECT_ROOT}/train_direct_meta_with_bases.py" \
+  "${PROJECT_ROOT}/train/train_direct_meta_with_bases.py" \
     --base-models "${BASE_MODELS[@]}" \
     --base-model-dir "${BASE_OUTPUT_DIR}" \
     --base-checkpoint-template "{model}_torch.pth" \

@@ -51,7 +51,7 @@ Launching NVE cutoff-safe base model
   force_weight=${FORCE_WEIGHT} cutoff=${CUTOFF}
 EOF
 
-python "${PROJECT_ROOT}/train_one_base_model.py"   --model-name "${MODEL_NAME}"   --data-file "${TRAIN_FILE}"   --val-data-file "${VAL_FILE}"   --cutoff "${CUTOFF}"   --lr "${LR}"   --min-lr "${MIN_LR}"   --energy-weight "${ENERGY_WEIGHT}"   --force-weight "${FORCE_WEIGHT}"   --train-ratio "${TRAIN_RATIO}"   --seed "${SEED}"   --num-workers "${NUM_WORKERS}"   --initial-batch-size "${INITIAL_BATCH_SIZE}"   --max-batch-size "${MAX_BATCH_SIZE}"   --target-memory-fraction "${TARGET_MEMORY_FRACTION}"   --memory-headroom-fraction "${MEMORY_HEADROOM_FRACTION}"   --target-total-steps "${TARGET_TOTAL_STEPS}"   --output-dir "${BASE_OUTPUT_DIR}"   2>&1 | tee "${LOG_FILE}"
+python "${PROJECT_ROOT}/train/train_one_base_model.py"   --model-name "${MODEL_NAME}"   --data-file "${TRAIN_FILE}"   --val-data-file "${VAL_FILE}"   --cutoff "${CUTOFF}"   --lr "${LR}"   --min-lr "${MIN_LR}"   --energy-weight "${ENERGY_WEIGHT}"   --force-weight "${FORCE_WEIGHT}"   --train-ratio "${TRAIN_RATIO}"   --seed "${SEED}"   --num-workers "${NUM_WORKERS}"   --initial-batch-size "${INITIAL_BATCH_SIZE}"   --max-batch-size "${MAX_BATCH_SIZE}"   --target-memory-fraction "${TARGET_MEMORY_FRACTION}"   --memory-headroom-fraction "${MEMORY_HEADROOM_FRACTION}"   --target-total-steps "${TARGET_TOTAL_STEPS}"   --output-dir "${BASE_OUTPUT_DIR}"   2>&1 | tee "${LOG_FILE}"
 
 status="${PIPESTATUS[0]}"
 if [[ "${status}" -eq 0 && -f "${CKPT_PATH}" ]]; then

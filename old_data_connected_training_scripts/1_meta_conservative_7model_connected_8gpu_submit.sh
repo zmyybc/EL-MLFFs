@@ -110,7 +110,7 @@ torchrun \
   --standalone \
   --nproc_per_node="${NPROC_PER_NODE}" \
   --master-port="${MASTER_PORT}" \
-  "${PROJECT_ROOT}/train_conservative_meta_with_bases.py" \
+  "${PROJECT_ROOT}/train/train_conservative_meta_with_bases.py" \
     --base-model-dir "${BASE_MODEL_DIR}" \
     --base-models "${BASE_MODELS[@]}" \
     --data-file "${TRAIN_FILE}" \

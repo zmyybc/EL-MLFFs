@@ -84,7 +84,7 @@ fi
 
 export CUDA_VISIBLE_DEVICES="${GPU_IDS}"
 
-python "${PROJECT_ROOT}/train_oc20_base_multigpu.py" \
+python "${PROJECT_ROOT}/train/train_oc20_base_multigpu.py" \
   --model-name "mace" \
   --dataset-backend oc20_lmdb \
   --data-file "${PROCESSED_ROOT}/2M" \
